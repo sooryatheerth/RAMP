@@ -1,9 +1,15 @@
-# RAMP Frontend (React + Leaflet)
+# RAMP Frontend (React 18 + Vite 5 + Leaflet)
 
-Scaffolded pages: Home (map), Places list, Place detail (access points,
-facilities, structured attributes, confirm/dispute), Login, Register
-(with multi-select accessibility profile), Add Place (guided multi-step
-submission flow: place → main entrance + attributes → facility → photo).
+Single-page application for **RAMP (Real-Time Accessibility Mapping Platform)**.
+
+## Implemented Pages & Modules
+- **Home (`/`)**: Interactive Leaflet community map with OpenStreetMap tiles, geocoding search, quick accessibility trait badges, and click-to-map flow.
+- **Explore Places (`/places`)**: Searchable, filterable directory with multi-trait filter chips (score thresholds, accessible entrance/restroom, elevator, ramp, peer-verified only), list/map view toggle, and bookmarking.
+- **Place Detail (`/places/:id`)**: Three-Pillar accessibility score breakdown modal, entrance & facility audits with inline peer confirm/dispute actions, evidence photo upload + full-screen WCAG-accessible lightbox, and experiential community reviews.
+- **Add Place Wizard (`/places/new`)**: 4-step guided submission flow (place details + automatic 50m PostGIS duplicate check → main entrance & measurements → facilities → photo with required `alt_text`).
+- **Leaderboard (`/leaderboard`)**: Contributor recognition podium, global metrics, and category tabs (`reputation`, `verifications`, `places`, `badges`).
+- **Profile (`/profile`)**: User accessibility profiles, earned badges, reward tier progress, saved places, and personal contribution history.
+- **Admin Moderation Portal (`/admin`)**: Staff-only 10-panel management suite (`Users`, `Venue Owners`, `Places`, `Access Points`, `Place Categories`, `Facility Types`, `Accessibility Profiles`, `Attributes`, `Images`, and `System Config`).
 
 ## Setup
 
@@ -13,22 +19,13 @@ npm install
 npm run dev
 ```
 
-Runs on `http://localhost:3000` and proxies `/api` requests to the Django
-backend at `http://localhost:8000` (see `vite.config.js`). Start the backend
-first (see `ramp_backend/README.md`).
+Runs on `http://localhost:3000` and proxies `/api` requests to the Django backend at `http://localhost:8000` (see `vite.config.js`). Start the backend first (see [ramp_backend/README.md](../ramp_backend/README.md)).
 
-## Notes / known gaps to close next
-- `AddPlace.jsx` hardcodes facility-type IDs (1–6) matching the `seed_ramp`
-  order — replace with a live `GET /api/facility-types/` fetch once that
-  endpoint is added (not yet in the locked core API set).
-- No route-planning UI yet (Module 6 backend tables exist, no frontend page).
-- No reviews/ratings UI yet (Module 5).
-- No gamification/notifications UI yet (Modules 7-8).
-- No venue self-reporting portal UI yet (Module 9).
-- Verified with `npm run build` — 139 modules compile with zero errors.
+## Production Build
 
-## Design notes
-Palette and type choices are deliberately restrained: high-contrast text,
-visible focus rings everywhere, and a recurring "confidence badge" pattern
-that always pairs color with text/icon (never color alone), since this is
-an accessibility product first.
+```bash
+npm run build
+```
+
+## Accessibility & Design Notes
+Palette and typography choices prioritize WCAG 2.1 AA contrast, visible keyboard focus rings, descriptive `alt_text` enforcement on uploaded images, and a recurring confidence badge pattern that pairs color with explicit text/icons rather than relying on color alone.

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+venv/
+.venv/
+env/
+
+# Node / Vite
+node_modules/
+ramp_frontend/node_modules/
+ramp_frontend/dist/
+.vite/
+
+# Environment & local DB/media
+.env
+*.sqlite3
+
+# LaTeX build artifacts
+ramp_report/*.aux
+ramp_report/*.bbl
+ramp_report/*.blg
+ramp_report/*.fdb_latexmk
+ramp_report/*.fls
+ramp_report/*.log
+ramp_report/*.lof
+ramp_report/*.lot
+ramp_report/*.out
+ramp_report/*.toc
+ramp_report/*.synctex.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
